@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from baselines import popularity_recs
+from baselines import item_similarity_recs, popularity_recs
 from metrics import evaluate
 
 K = 12
@@ -23,6 +23,7 @@ def main() -> None:
         "popularity (last 28d)": popularity_recs(train, customers, K, last_days=28),
         "popularity (last 14d)": popularity_recs(train, customers, K, last_days=14),
         "popularity (last 7d)": popularity_recs(train, customers, K, last_days=7),
+        "item-similarity": item_similarity_recs(train, customers, K),
     }
 
     rows = []
