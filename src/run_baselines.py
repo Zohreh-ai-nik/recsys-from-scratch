@@ -23,6 +23,7 @@ def main() -> None:
         "popularity (last 28d)": popularity_recs(train, customers, K, last_days=28),
         "popularity (last 14d)": popularity_recs(train, customers, K, last_days=14),
         "popularity (last 7d)": popularity_recs(train, customers, K, last_days=7),
+        "popularity (last 3d)": popularity_recs(train, customers, K, last_days=3),
         "item-similarity": item_similarity_recs(train, customers, K),
     }
 

@@ -15,8 +15,9 @@ See CLAUDE.md.
 - [x] Day 3: baselines (warm Recall@12; cold = 0 for all):
       popularity all-time 0.79% | popularity last-14d 2.14% (main baseline) |
       item-similarity 1.36%
-- [ ] Day 4-5: SASRec (RecBole or plain PyTorch if RecBole fails on Python 3.12).
-      Check GPU first.
+- [x] Day 4-5: SASRec (plain PyTorch). Test, 3 seeds: warm Recall@12 2.97% (std 0.17),
+      warm NDCG@12 2.26% (std 0.10), cold 0. Popularity last-3d (new main baseline,
+      chosen on validation): warm Recall 2.19%, NDCG 1.25%.
 - [ ] Day 6: FashionCLIP embeddings for item images + text.
 - [ ] Day 7: catch-up, README results.
 
@@ -32,7 +33,5 @@ Fallback: if TIGER isn't working by day 10, compare two-tower with ID vs
 FashionCLIP embeddings on cold items.
 
 ## Open items
-- Count test customers with no training history; decide: exclude or report separately.
 - Split cold items into "new colour of existing product" vs "completely new product"
   (using product_code).
-- Choose the popularity window (14d) on a validation week instead of the test set.
