@@ -20,3 +20,14 @@
   1.99% for 14 days). The old 14-day choice had been made by looking at test.
 - Customers with no training history (411 of 4,840) stay in the main metrics and get popular
   items (14-day window); results without them are also saved. Reason: keeps one test population.
+
+## Day 6: FashionCLIP embeddings
+- Model patrickjohncyh/fashion-clip, frozen (no fine-tuning). Reason: pretrained on fashion,
+  and it uses no purchase data, so it cannot leak test information.
+- 512-d image and text vectors stored separately, L2-normalised, in data/processed/fashionclip.npz,
+  so text-only and image+text codes can be built from the same file.
+- Text = name, product type, colour, appearance, description (CLIP cuts at 77 tokens).
+- All articles embedded. Those without an image get a zero image vector and has_image=False.
+  How Day 8 handles them is still to be decided.
+- Images read from data/h-and-m-personalized-fashion-recommendations/ (500 sampled files
+  matched the competition zip byte for byte).

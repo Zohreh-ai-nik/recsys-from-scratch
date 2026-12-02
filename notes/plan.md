@@ -18,7 +18,9 @@ See CLAUDE.md.
 - [x] Day 4-5: SASRec (plain PyTorch). Test, 3 seeds: warm Recall@12 2.97% (std 0.17),
       warm NDCG@12 2.26% (std 0.10), cold 0. Popularity last-3d (new main baseline,
       chosen on validation): warm Recall 2.19%, NDCG 1.25%.
-- [ ] Day 6: FashionCLIP embeddings for item images + text.
+- [x] Day 6: FashionCLIP embeddings for 105,542 articles (442 without image; all 518
+      cold test items in the sample have one). Neighbours share product type: image 73%
+      (chance 5%).
 - [ ] Day 7: catch-up, README results.
 
 ## Week 2
