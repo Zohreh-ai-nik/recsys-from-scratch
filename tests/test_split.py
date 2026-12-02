@@ -90,3 +90,16 @@ def test_sample_is_reproducible_with_same_seed(tx):
 
 def test_sample_larger_than_population_returns_everyone(tx):
     assert set(sample_customers(tx, n=100, seed=0)) == set(tx["customer_id"])
+
+
+def test_cold_items_split_into_new_colour_and_new_product():
+    from split import cold_type
+
+    # article_id = 7-digit product code + 3-digit colour variant
+    train = pd.DataFrame({"article_id": ["0000001001", "0000002001"]})
+    test = pd.DataFrame(
+        {"article_id": ["0000001001", "0000001002", "0000003001"]}, index=[5, 6, 7]
+    )
+    out = cold_type(test, train)
+    assert out.tolist() == ["warm", "new_colour", "new_product"]
+    assert out.index.tolist() == [5, 6, 7]

@@ -21,7 +21,8 @@ See CLAUDE.md.
 - [x] Day 6: FashionCLIP embeddings for 105,542 articles (442 without image; all 518
       cold test items in the sample have one). Neighbours share product type: image 73%
       (chance 5%).
-- [ ] Day 7: catch-up, README results.
+- [x] Day 7: README with results. Cold test items (518): 225 new colours of existing
+      products, 293 completely new products.
 
 ## Week 2
 - [ ] Day 8: Semantic IDs with residual k-means (text-only and image+text).
@@ -35,5 +36,6 @@ Fallback: if TIGER isn't working by day 10, compare two-tower with ID vs
 FashionCLIP embeddings on cold items.
 
 ## Open items
-- Split cold items into "new colour of existing product" vs "completely new product"
-  (using product_code).
+- Report cold results separately for new_colour and new_product (data/processed/cold_types.csv).
+- Before Day 8: read the cold-start reproducibility study (arXiv 2603.29845).
+- Day 9-10: check TIGER size on validation before drawing conclusions.

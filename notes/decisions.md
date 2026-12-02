@@ -36,3 +36,10 @@
 Assumption: on the prediction date, the photos and descriptions of all items that launch during
 the test period are already known (planned collections), but none of their sales are. This is the
 standard cold-start assumption. Limitation: real catalogues may add items at short notice.
+
+## Day 7
+- Cold items are further labelled new_colour / new_product by product code (first 7 digits of
+  article_id), against the FULL train. This is a breakdown only; the cold definition is unchanged.
+- Stored in data/processed/cold_types.csv; test.parquet is left as it was.
+- PyTorch moved to requirements-torch.txt: its package index stopped requirements.txt resolving.
+- Renamed the empty READEME.md to README.md.

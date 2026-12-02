@@ -37,3 +37,19 @@ def sample_customers(df: pd.DataFrame, n: int, seed: int) -> list[str]:
     if n >= len(customers):
         return customers.tolist()
     return customers.sample(n=n, random_state=seed).tolist()
+
+
+def cold_type(test: pd.DataFrame, train: pd.DataFrame) -> pd.Series:
+    """Label each test row "warm", "new_colour" or "new_product".
+
+    Both new_* kinds are cold (article never sold in train). "new_colour" means
+    another article with the same product code (first 7 digits of article_id)
+    was sold in train. Pass the FULL train, as for label_cold.
+    """
+    cold = label_cold(test, train)
+    seen_products = set(train["article_id"].str[:7])
+    known_product = test["article_id"].str[:7].isin(seen_products)
+    kind = pd.Series("warm", index=test.index)
+    kind[cold & known_product] = "new_colour"
+    kind[cold & ~known_product] = "new_product"
+    return kind
