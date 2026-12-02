@@ -37,7 +37,7 @@ also close in spirit to our similarity ranking.
 **Answer to "hasn't this been done?"** "The collapse has, by Peng et al. 2026, on other domains.
 I ask whether image information in the codes, plus similarity ranking inside a generated code
 family, helps on fashion, where looks matter."
-This is a claim relative to this one paper; check it against the other papers before the README.
+Checked against the two papers in this file only; check the others before the README.
 
 **Ideas to borrow.** Report cold items by "all code tokens seen" / "prefix seen"; include
 SASRec as the non-generative reference (done).
@@ -46,6 +46,37 @@ SASRec as the non-generative reference (done).
 Recall@20 values exceed Hit@20 (e.g. SASRec on Sports, seen), which per-user definitions would
 not allow, so treat exact numbers with care. Codebook sizes, tokenizer training and beam size
 were not found in the text.
+
+## 2. LAMIA: Learning Multi-Aspect Item Palette (Liu et al.)
+arXiv:2409.07276v3 (text extracted from the PDF).
+
+**What it is.** A new way to build Semantic IDs: an LLM (OPT-350M) learns several parallel
+"aspect" tokens per item from text attributes, then K-means. TIGER is one of the baselines.
+
+**H&M data.** 15,889 items, 45,000 users, average history 8.67; history capped at 20.
+
+**Split.** 40,000 users for finetuning and 5,000 for test; the last item of a sequence is the
+prediction target. No time-based split is described. How the subset was sampled and a validation
+set are not described.
+
+**Cold items.** Not evaluated. Cold-start and long-tail appear only as motivation; no separate
+results for unseen items are reported.
+
+**H&M results (Recall@5 / NDCG@5, %).** SASRec 12 layers 14.00 / 12.23; LAMIA 11.50 / 9.17;
+LC-Rec 9.34 / 7.84; TIGER with BERT-base 5.42 / 4.27; TIGER with a 3-layer transformer
+1.04 / 0.75. They suggest H&M content is hard to tokenize because similar descriptions belong to
+items differing in colour or type.
+
+**How our project differs.**
+- Time-based split, so no future purchases are used in training.
+- Cold items are defined and reported separately.
+- Image+text codes; the item content they describe is text only.
+- A fix aimed at cold items (rank inside the generated family by FashionCLIP similarity).
+- Their numbers are not comparable with ours (different items, users, split, target and K).
+
+**Lessons for us.** H&M with TIGER is not new. SASRec beat every Semantic-ID method on H&M here,
+and TIGER depended heavily on the size of its recommender, so a weak small TIGER should not be
+read as proof that Semantic IDs fail.
 
 ## Not yet read
 - Reproducibility study of cold-start in generative recommenders (arXiv:2603.29845)

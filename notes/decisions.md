@@ -31,3 +31,8 @@
   How Day 8 handles them is still to be decided.
 - Images read from data/h-and-m-personalized-fashion-recommendations/ (500 sampled files
   matched the competition zip byte for byte).
+
+## Cold-start information assumption (before Day 7)
+Assumption: on the prediction date, the photos and descriptions of all items that launch during
+the test period are already known (planned collections), but none of their sales are. This is the
+standard cold-start assumption. Limitation: real catalogues may add items at short notice.
