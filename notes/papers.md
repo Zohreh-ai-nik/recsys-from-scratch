@@ -78,6 +78,45 @@ items differing in colour or type.
 and TIGER depended heavily on the size of its recommender, so a weak small TIGER should not be
 read as proof that Semantic IDs fail.
 
+**What it means for us.**
+- Semantic IDs: they cluster text embeddings with K-means after PCA and add an extra index token
+  for collisions, so our extra digit is the same kind of solution. Their text-only codes struggled
+  on H&M, which is one reason to try images.
+- Novelty: overlaps on "generative recommendation with Semantic IDs on H&M". Does not overlap on
+  cold items, the date split or images.
+
+## 3. Cold-Starts in Generative Recommendation: A Reproducibility Study (Zhang et al., 2026)
+arXiv:2603.29845v3 (text extracted from the PDF). Code: https://github.com/zhangzhen-research/ColdGenrec
+
+**What they did.** Compared eight generative recommenders plus SASRec and GRU4Rec on Amazon Toys,
+MicroLens and Steam, under new-user and new-item settings. Leave-one-out split; an item is cold if
+absent from training. No fashion data.
+
+**What they found (Recall@10).**
+- New items are much harder than new users.
+- TIGER: warm 0.065-0.072, cold 0.0034-0.0043. SASRec cold 0.0007-0.0015.
+- Textual identifiers (item titles) do much better on cold items (TIGER-style Semantic IDs lose to
+  them) but worse on warm ones.
+- Why Semantic IDs fail: decoding is restricted to existing code paths and leans to branches seen
+  in training. For cold items, accuracy is already low at the first code (0.068) and falls further
+  (0.037, 0.027).
+- Codebook size 32 instead of 256 doubled TIGER's cold Recall on Amazon Toys (0.0034 to 0.0068)
+  at some warm cost (0.065 to 0.060).
+- A larger model helps a little and does not close the gap.
+
+**What it means for us.**
+- Semantic IDs: keep 3 x 256 as the main setting; a 32-code version is a worthwhile ablation.
+- Our Day 13 hybrid still needs the model to generate the right family. If the first code is
+  usually wrong for cold items, ranking inside the family cannot rescue them. Measure first-code
+  accuracy for cold items before building the hybrid.
+- Novelty: overlaps on showing and explaining the cold collapse of TIGER. We found no image-based
+  codes (their text does not describe the item encoder), no similarity re-ranking and no fashion
+  data in it.
+
+## Overall novelty claim (based only on these three papers; no wider search done)
+Not new: TIGER on H&M (LAMIA); TIGER collapsing on cold items (papers 1 and 3).
+Still open as far as these three go: image+text versus text-only Semantic IDs for cold items on
+fashion with a date split, and ranking inside a generated code family by FashionCLIP similarity.
+
 ## Not yet read
-- Reproducibility study of cold-start in generative recommenders (arXiv:2603.29845)
 - VBPR (2016)

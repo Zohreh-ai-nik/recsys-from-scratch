@@ -43,3 +43,20 @@ standard cold-start assumption. Limitation: real catalogues may add items at sho
 - Stored in data/processed/cold_types.csv; test.parquet is left as it was.
 - PyTorch moved to requirements-torch.txt: its package index stopped requirements.txt resolving.
 - Renamed the empty READEME.md to README.md.
+
+## Customers with no history (before Day 8)
+- 411 of 4,840 test customers bought nothing in train (4,429 have history). They stay in the main
+  evaluation and get a popularity list. Metrics with and without them: notes/results_history.csv.
+- Warm Recall@12, all vs with history: SASRec (3 seeds) 2.97% vs 3.11%; popularity 3-day 2.19% vs
+  2.22%. The ranking of SASRec above popularity is the same either way.
+
+## Day 8: Semantic IDs
+- Residual k-means, 3 levels x 256, written in torch (CPU, seeded, k-means++, up to 50 steps).
+  Alternative: RQ-VAE as in TIGER; k-means is simpler and has no training settings to tune.
+- text = 512-d text vector; imgtext = image and text unit vectors concatenated (1,024-d).
+- 442 articles without an image use their text vector as the image vector; flagged image_missing.
+- Fitted on all 105,542 articles, no purchase data. Cold items' content is assumed known.
+- 4th digit numbers articles sharing the first three, in RANDOM order (seed 0). Reason: ids grow
+  over time, so ordering by id would give cold items systematically untrained larger digits.
+- Possible ablation: 32 codes per level (see papers.md, paper 3).
+- Table: data/processed/semantic_ids.parquet.

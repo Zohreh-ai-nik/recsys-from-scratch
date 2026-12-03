@@ -53,3 +53,8 @@ def cold_type(test: pd.DataFrame, train: pd.DataFrame) -> pd.Series:
     kind[cold & known_product] = "new_colour"
     kind[cold & ~known_product] = "new_product"
     return kind
+
+
+def has_history(test: pd.DataFrame, train: pd.DataFrame) -> pd.Series:
+    """True for test rows whose customer bought something in `train`."""
+    return test["customer_id"].isin(set(train["customer_id"]))

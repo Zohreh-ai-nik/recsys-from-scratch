@@ -2,8 +2,8 @@
 
 Can image + text information stop **new items** from disappearing in a generative recommender?
 
-**Status: work in progress.** Baselines, SASRec and item embeddings are done. Semantic IDs and
-the generative model (TIGER) are next, so the question above is not answered yet.
+**Status: work in progress.** Baselines, SASRec, item embeddings and Semantic IDs are done. The
+generative model (TIGER) is next, so the question above is not answered yet.
 
 ## Setup of the experiment
 
@@ -69,6 +69,8 @@ python src/run_sasrec.py
 python src/label_cold_types.py
 python src/embed_items.py
 python src/check_embeddings.py
+python src/eval_history.py
+python src/semantic_ids.py
 pytest
 ```
 

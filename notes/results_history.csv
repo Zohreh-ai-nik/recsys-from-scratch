@@ -1,0 +1,55 @@
+model,customers,segment,recall,ndcg,n_users
+popularity 3,all customers,all,0.020539997462983867,0.011850738972221206,4840
+popularity 3,all customers,warm,0.021925076470349157,0.012516453316201624,4732
+popularity 3,all customers,cold,0.0,0.0,956
+popularity 3,with history,all,0.020742968694349582,0.012138934144405462,4429
+popularity 3,with history,warm,0.022163511448187984,0.01282259893087094,4337
+popularity 3,with history,cold,0.0,0.0,890
+popularity 7,all customers,all,0.017866559785019765,0.011088436734274813,4840
+popularity 7,all customers,warm,0.018757266605267935,0.011633980965981375,4732
+popularity 7,all customers,cold,0.0,0.0,956
+popularity 7,with history,all,0.018302881995534526,0.011481940712496308,4429
+popularity 7,with history,warm,0.01921805408689293,0.012044611379474273,4337
+popularity 7,with history,cold,0.0,0.0,890
+popularity 14,all customers,all,0.020351650451928615,0.013266815067138117,4840
+popularity 14,all customers,warm,0.02141612331632245,0.013830439514878088,4732
+popularity 14,all customers,cold,0.0,0.0,956
+popularity 14,with history,all,0.020921817962856134,0.013780417318042798,4429
+popularity 14,with history,warm,0.02202025342471597,0.014357326068956927,4337
+popularity 14,with history,cold,0.0,0.0,890
+popularity 28,all customers,all,0.01859470877619625,0.01228585578164674,4840
+popularity 28,all customers,warm,0.01979304123667761,0.01288214386926513,4732
+popularity 28,all customers,cold,0.0,0.0,956
+popularity 28,with history,all,0.019370352429372382,0.012676343598985191,4429
+popularity 28,with history,warm,0.02062567940162759,0.013289898225985195,4337
+popularity 28,with history,cold,0.0,0.0,890
+popularity all time,all customers,all,0.007572008634755671,0.005470962844310381,4840
+popularity all time,all customers,warm,0.00786760242089415,0.005655267530823978,4732
+popularity all time,all customers,cold,0.0,0.0,956
+popularity all time,with history,all,0.007595812852912796,0.00541431378480923,4429
+popularity all time,with history,warm,0.007890898775421826,0.005594019262697003,4337
+popularity all time,with history,cold,0.0,0.0,890
+item-similarity,all customers,all,0.012998143152828373,0.007550162208039453,4840
+item-similarity,all customers,warm,0.013640589444285183,0.007856922452353336,4732
+item-similarity,all customers,cold,0.0,0.0,956
+item-similarity,with history,all,0.012885923781857002,0.0075332735298202815,4429
+item-similarity,with history,warm,0.013536548955617437,0.00783976030002284,4337
+item-similarity,with history,cold,0.0,0.0,890
+sasrec seed 0,all customers,all,0.028661978752369716,0.021579510096114033,4840
+sasrec seed 0,all customers,warm,0.030295845876591485,0.022540219071033145,4732
+sasrec seed 0,all customers,cold,0.0,0.0,956
+sasrec seed 0,with history,all,0.03000332371452354,0.022864509424668097,4429
+sasrec seed 0,with history,warm,0.031708712533591484,0.023860364311918823,4337
+sasrec seed 0,with history,cold,0.0,0.0,890
+sasrec seed 1,all customers,all,0.026414098800586337,0.020640234093567408,4840
+sasrec seed 1,all customers,warm,0.027857508936458265,0.02152389254552407,4732
+sasrec seed 1,all customers,cold,0.0,0.0,956
+sasrec seed 1,with history,all,0.02754684618762547,0.02183807098431459,4429
+sasrec seed 1,with history,warm,0.029048299713506077,0.02275147403783329,4337
+sasrec seed 1,with history,cold,0.0,0.0,890
+sasrec seed 2,all customers,all,0.029465832800738997,0.022609318798389483,4840
+sasrec seed 2,all customers,warm,0.03105111150118043,0.023587727671725674,4732
+sasrec seed 2,all customers,cold,0.0,0.0,956
+sasrec seed 2,with history,all,0.030881773385805385,0.023989881770347297,4429
+sasrec seed 2,with history,warm,0.03253276532020778,0.025003276624226183,4337
+sasrec seed 2,with history,cold,0.0,0.0,890

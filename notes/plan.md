@@ -25,7 +25,9 @@ See CLAUDE.md.
       products, 293 completely new products.
 
 ## Week 2
-- [ ] Day 8: Semantic IDs with residual k-means (text-only and image+text).
+- [x] Day 8: Semantic IDs (3x256 + extra digit), text and image+text. All clusters used.
+      Distinct 3-digit codes: text 55,958, image+text 66,067 (of 105,542). Cold test items
+      whose full 3-digit code occurs in sampled train: 52% / 54%.
 - [ ] Day 9-10: train small TIGER (open-source implementation).
 - [ ] Day 11: show cold-start collapse with text codes.
 - [ ] Day 12: image+text codes.
@@ -37,5 +39,5 @@ FashionCLIP embeddings on cold items.
 
 ## Open items
 - Report cold results separately for new_colour and new_product (data/processed/cold_types.csv).
-- Before Day 8: read the cold-start reproducibility study (arXiv 2603.29845).
+- Day 11: measure first-code accuracy on cold items before building the Day 13 hybrid.
 - Day 9-10: check TIGER size on validation before drawing conclusions.

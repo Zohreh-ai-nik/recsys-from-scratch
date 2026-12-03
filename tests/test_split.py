@@ -103,3 +103,11 @@ def test_cold_items_split_into_new_colour_and_new_product():
     out = cold_type(test, train)
     assert out.tolist() == ["warm", "new_colour", "new_product"]
     assert out.index.tolist() == [5, 6, 7]
+
+
+def test_has_history_flags_test_rows_of_customers_seen_in_train():
+    from split import has_history
+
+    train = pd.DataFrame({"customer_id": ["a"]})
+    test = pd.DataFrame({"customer_id": ["a", "new"]}, index=[3, 4])
+    assert has_history(test, train).tolist() == [True, False]
