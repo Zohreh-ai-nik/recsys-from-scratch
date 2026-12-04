@@ -3,8 +3,8 @@
 Can image + text information stop **new items** from disappearing in a generative recommender?
 
 **Status: work in progress.** A small TIGER is trained and new items do collapse: none is hit at
-item level, with text or with image+text Semantic IDs. The proposed fix (similarity ranking inside
-a family) is not built yet.
+item level, with text or with image+text Semantic IDs. Neither hybrid improves overall accuracy:
+reserving slots for new items finds some of them but costs more on older items.
 
 ## Setup of the experiment
 
@@ -40,6 +40,18 @@ Apart from TIGER and the content baseline, these models can only recommend items
 so their cold score is zero by construction. The "new items only" content baseline gives every slot
 to new items, so it is a bar for cold ranking rather than a usable recommender (random: about 0.8%). TIGER can generate new items, but they take only 0.04-0.09% of its recommendation
 slots although they are 2.2% of its candidates.
+
+### Hybrids
+
+New-item slots are filled by FashionCLIP similarity. On validation, overall Recall@12 was highest
+with no reserved slots (2.65%); 1 slot gave 2.59% overall and 1.24% on new items, 3 slots 2.47% and
+2.53%. TIGER-family-then-similarity on test (seed 0):
+
+| Model | Warm Recall@12 | Cold Recall@12 | Overall Recall@12 |
+|---|---|---|---|
+| SASRec alone | 3.03% | 0 | 2.87% |
+| Families from text codes | 2.55% | 0.94% | 2.51% |
+| Families from image+text codes | 2.67% | 0.69% | 2.60% |
 
 ### Family level (first 3 digits of the Semantic ID)
 
@@ -100,6 +112,7 @@ python src/eval_day10.py
 python src/eval_day11.py nn
 python src/eval_day11.py oracle
 python src/eval_day11.py tiger
+python src/eval_day13.py
 pytest
 ```
 

@@ -113,3 +113,15 @@ standard cold-start assumption. Limitation: real catalogues may add items at sho
   number changes; the cold numbers in notes/tiger/val_*.json are not reliable.
 - Learning-rate / 50-item-history sweep skipped: each validation run took 1-2 hours on the GPU,
   so it did not fit the 3-hour limit.
+
+## Day 13: slot-splitting and family-then-similarity hybrids
+- W (slots for SASRec; the other 12-W go to FashionCLIP-ranked new items) tried at 12, 11, 10, 9,
+  8, 6, 4, 0 on validation; rule: maximise overall Recall@12. Result: W=12, i.e. no new slots.
+- The validation SASRec is trained without the validation window; the saved weights include it and
+  would leak. Test seed 0 uses the saved weights; seeds 1 and 2 are retrained (no saved weights).
+- Customers without history get no new items (SASRec's popularity fallback fills the list).
+- Family-then-similarity: 12 TIGER families (50 beams), the most similar new item in each family
+  that has one, placed FIRST, then SASRec picks. Putting them last would likely raise NDCG; not
+  tried, to avoid choosing on test.
+- An earlier draft (rule: lose at most 5% warm recall) was stopped on user instruction before it
+  wrote any test result.

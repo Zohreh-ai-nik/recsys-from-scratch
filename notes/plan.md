@@ -37,14 +37,14 @@ See CLAUDE.md.
       1.47/3.01/4.40%, content 4.94/14.93/22.93%. TIGER's first digit is no better than popular
       digits. Given the true family, ranking is nearly trivial (1 new item per family).
 - [ ] Day 12: image+text codes.
-- [ ] Day 13: hybrid: generate family, rank items inside by FashionCLIP similarity.
+- [x] Day 13: slot-splitting hybrid: validation picks W=12 (no new slots), so test = SASRec
+      (3 seeds: warm Recall@12 2.97%, cold 0). Family-then-similarity (seed 0, text / image+text):
+      cold 0.94% / 0.69%, warm 2.55% / 2.67% against SASRec's 3.03%.
 - [ ] Day 14: results table, README, Gradio demo.
 
 Fallback: if TIGER isn't working by day 10, compare two-tower with ID vs
 FashionCLIP embeddings on cold items.
 
 ## Open items
-- Day 13: family-then-similarity is capped by TIGER's family recall, below the content baseline.
-  Also build a slot-quota mix (warm model + content-ranked new items), quota chosen on validation.
 - Day 12: image+text results already exist from Day 9-11.
 - TIGER learning rate not tuned; history is 20 (SASRec uses 50).

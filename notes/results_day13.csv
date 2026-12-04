@@ -1,0 +1,51 @@
+method,W,segment,recall,ndcg,n_users
+sasrec (seed 0),12,all,0.028661978752369716,0.021579510096114033,4840.0
+sasrec (seed 0),12,warm,0.030295845876591485,0.022540219071033145,4732.0
+sasrec (seed 0),12,cold,0.0,0.0,956.0
+sasrec (seed 0),12,new_colour,0.0,0.0,515.0
+sasrec (seed 0),12,new_product,0.0,0.0,584.0
+popularity 3d,,all,0.020539997462983867,0.011850738972221206,4840.0
+popularity 3d,,warm,0.021925076470349157,0.012516453316201624,4732.0
+popularity 3d,,cold,0.0,0.0,956.0
+popularity 3d,,new_colour,0.0,0.0,515.0
+popularity 3d,,new_product,0.0,0.0,584.0
+fashionclip new items only,0,all,0.004109145795611139,0.002885773555902711,4840.0
+fashionclip new items only,0,warm,0.0012339933283695404,0.000671580013384811,4732.0
+fashionclip new items only,0,cold,0.04123082287308229,0.023366688653648344,956.0
+fashionclip new items only,0,new_colour,0.044012944983818775,0.023590811098519935,515.0
+fashionclip new items only,0,new_product,0.03824200913242009,0.020373918493709633,584.0
+fashionclip all items,,all,0.019933438109142287,0.012449897310423267,4840.0
+fashionclip all items,,warm,0.02105767849950567,0.013011494379054547,4732.0
+fashionclip all items,,cold,0.0005230125523012552,0.0001789048996524248,956.0
+fashionclip all items,,new_colour,0.0,0.0,515.0
+fashionclip all items,,new_product,0.0008561643835616438,0.0002928648699789694,584.0
+slot hybrid (seed 0),12,all,0.028661978752369716,0.021579510096114033,4840.0
+slot hybrid (seed 0),12,warm,0.030295845876591485,0.022540219071033145,4732.0
+slot hybrid (seed 0),12,cold,0.0,0.0,956.0
+slot hybrid (seed 0),12,new_colour,0.0,0.0,515.0
+slot hybrid (seed 0),12,new_product,0.0,0.0,584.0
+slot hybrid (seed 1),12,all,0.026414098800586337,0.020640234093567408,4840.0
+slot hybrid (seed 1),12,warm,0.027857508936458265,0.02152389254552407,4732.0
+slot hybrid (seed 1),12,cold,0.0,0.0,956.0
+slot hybrid (seed 1),12,new_colour,0.0,0.0,515.0
+slot hybrid (seed 1),12,new_product,0.0,0.0,584.0
+slot hybrid (seed 2),12,all,0.029465832800738997,0.022609318798389483,4840.0
+slot hybrid (seed 2),12,warm,0.03105111150118043,0.023587727671725674,4732.0
+slot hybrid (seed 2),12,cold,0.0,0.0,956.0
+slot hybrid (seed 2),12,new_colour,0.0,0.0,515.0
+slot hybrid (seed 2),12,new_product,0.0,0.0,584.0
+slot hybrid (3-seed mean),12,all,0.02818063678456502,0.021609687662690308,4840.0
+slot hybrid (3-seed mean),12,warm,0.029734822104743392,0.022550613096094296,4732.0
+slot hybrid (3-seed mean),12,cold,0.0,0.0,956.0
+slot hybrid (3-seed mean),12,new_colour,0.0,0.0,515.0
+slot hybrid (3-seed mean),12,new_product,0.0,0.0,584.0
+"family-then-similarity, text (seed 0)",,all,0.025061374810856685,0.01292558754010738,4840.0
+"family-then-similarity, text (seed 0)",,warm,0.025483881988127177,0.012766523756638112,4732.0
+"family-then-similarity, text (seed 0)",,cold,0.009414225941422594,0.005777273789545585,956.0
+"family-then-similarity, text (seed 0)",,new_colour,0.011650485436893204,0.006197124491693118,515.0
+"family-then-similarity, text (seed 0)",,new_product,0.0059931506849315065,0.004228346540879248,584.0
+"family-then-similarity, imgtext (seed 0)",,all,0.026040461332570434,0.013802071300175895,4840.0
+"family-then-similarity, imgtext (seed 0)",,warm,0.026705800390941607,0.013766883415593718,4732.0
+"family-then-similarity, imgtext (seed 0)",,cold,0.006929123874730569,0.004770714294088467,956.0
+"family-then-similarity, imgtext (seed 0)",,new_colour,0.011650485436893204,0.007339110811551289,515.0
+"family-then-similarity, imgtext (seed 0)",,new_product,0.003638698630136986,0.0030016142170679063,584.0
