@@ -93,3 +93,23 @@ standard cold-start assumption. Limitation: real catalogues may add items at sho
   without history, baselines can fill all 12 family slots but TIGER's fallback is only the
   families of 12 popular items; use the with-history rows (notes/results_tiger.csv) to avoid this.
 - Added the new_colour / new_product split of cold results (same cold definition and metrics).
+
+## Day 11: diagnosis and content baseline
+- FashionCLIP nearest-neighbour baseline: score = similarity to the customer's recent items.
+  Grid on validation only (image/text/both x mean/max x last 1/5/20/50), chosen by cold NDCG@12
+  with new items only: both, max, last 50. The best value is at the edge of the grid and the top
+  settings are nearly tied. 50 was added after seeing that 20 was best (validation only).
+- Two pools. "New items only" (1,580 launch items) gives all 12 slots to new items; it is the bar
+  for cold ranking, not a usable recommender (warm drops to ~0). "All items" uses TIGER's
+  candidates. Customers without history get 14-day popularity.
+- Candidate list of new items = items first sold in the window. This relies on future sales to
+  know WHICH items launch (not who buys them), an assumption that matters most for this pool.
+- Oracle: each (customer, new item) pair is ranked inside the group sharing the item's true first
+  1/2/3 digits; customers with history only.
+- TIGER diagnostics use 200 beams (needed for 100 families), so family@12 differs slightly from
+  Day 9-10 (50 beams): cold 1.47% vs 1.37% text, 1.34% vs 1.24% image+text.
+- Found: run_tiger.py's VALIDATION cold label used only the sampled train, against the project
+  definition. Test labels are correct and epochs were chosen on warm items, so no reported test
+  number changes; the cold numbers in notes/tiger/val_*.json are not reliable.
+- Learning-rate / 50-item-history sweep skipped: each validation run took 1-2 hours on the GPU,
+  so it did not fit the 3-hour limit.

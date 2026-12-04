@@ -28,6 +28,7 @@ Test set: 4,840 customers (4,732 with a warm purchase, 956 with a cold purchase)
 | SASRec (mean of 3 seeds) | **2.97%** (std 0.17) | **2.26%** (std 0.10) | 0 |
 | TIGER, text codes (3 seeds) | 2.44% (std 0.05) | 2.01% (std 0.04) | 0 |
 | TIGER, image+text codes (3 seeds) | 2.44% (std 0.08) | 2.01% (std 0.06) | 0 |
+| FashionCLIP nearest neighbours, new items only | 0.12% | 0.07% | **4.12%** |
 | Popularity, last 3 days (main baseline) | 2.19% | 1.25% | 0 |
 | Popularity, last 14 days | 2.14% | 1.38% | 0 |
 | Popularity, last 28 days | 1.98% | 1.29% | 0 |
@@ -35,8 +36,9 @@ Test set: 4,840 customers (4,732 with a warm purchase, 956 with a cold purchase)
 | Item co-purchase similarity | 1.36% | 0.79% | 0 |
 | Popularity, all time | 0.79% | 0.57% | 0 |
 
-All models except TIGER can only recommend items seen in training, so their cold score is zero by
-construction. TIGER can generate new items, but they take only 0.04-0.09% of its recommendation
+Apart from TIGER and the content baseline, these models can only recommend items seen in training,
+so their cold score is zero by construction. The "new items only" content baseline gives every slot
+to new items, so it is a bar for cold ranking rather than a usable recommender (random: about 0.8%). TIGER can generate new items, but they take only 0.04-0.09% of its recommendation
 slots although they are 2.2% of its candidates.
 
 ### Family level (first 3 digits of the Semantic ID)
@@ -95,6 +97,9 @@ python src/semantic_ids.py
 python src/run_tiger.py --stage val --version text --layers 2
 bash src/queue_tiger_rest.sh   # image+text validation, then 6 test runs (many hours on a laptop GPU)
 python src/eval_day10.py
+python src/eval_day11.py nn
+python src/eval_day11.py oracle
+python src/eval_day11.py tiger
 pytest
 ```
 

@@ -1,0 +1,61 @@
+model,version,seed,k,segment,recall
+tiger,text,0,1,warm,0.03557187672951055
+tiger,text,0,12,warm,0.2220421462910241
+tiger,text,0,50,warm,0.5386858294529759
+tiger,text,0,1,cold,0.018341845420497105
+tiger,text,0,12,cold,0.18570236879225643
+tiger,text,0,50,cold,0.47511754787035687
+tiger,text,1,1,warm,0.036183590483949694
+tiger,text,1,12,warm,0.21511338182299616
+tiger,text,1,50,warm,0.5319275001876342
+tiger,text,1,1,cold,0.018341845420497105
+tiger,text,1,12,cold,0.18633955931708737
+tiger,text,1,50,cold,0.4477686982181364
+tiger,text,2,1,warm,0.034442218336767076
+tiger,text,2,12,warm,0.2180006149223651
+tiger,text,2,50,warm,0.5304682447481285
+tiger,text,2,1,cold,0.017780047667688117
+tiger,text,2,12,cold,0.182987012987013
+tiger,text,2,50,cold,0.47289492031065067
+popular digits,text,0,1,warm,0.02884496680403752
+popular digits,text,0,12,warm,0.2484604098088483
+popular digits,text,0,50,warm,0.6137568135349254
+popular digits,text,0,1,cold,0.03645045965270684
+popular digits,text,0,12,cold,0.17930638649739775
+popular digits,text,0,50,cold,0.580283898373786
+own recent digits,text,0,1,warm,0.03228551970785263
+own recent digits,text,0,12,warm,0.18196595582442057
+own recent digits,text,0,50,warm,0.3383117725213389
+own recent digits,text,0,1,cold,0.017405515832482125
+own recent digits,text,0,12,cold,0.14556058174035702
+own recent digits,text,0,50,cold,0.33817573811955837
+tiger,imgtext,0,1,warm,0.041416214477509004
+tiger,imgtext,0,12,warm,0.24469604718569424
+tiger,imgtext,0,50,warm,0.5645866731649134
+tiger,imgtext,0,1,cold,0.032574055158324816
+tiger,imgtext,0,12,cold,0.22576657424972033
+tiger,imgtext,0,50,cold,0.5219291632212981
+tiger,imgtext,1,1,warm,0.04186063849813777
+tiger,imgtext,1,12,warm,0.24483783110542512
+tiger,imgtext,1,50,warm,0.5763825972419021
+tiger,imgtext,1,1,cold,0.030326864147088864
+tiger,imgtext,1,12,cold,0.22876282893136826
+tiger,imgtext,1,50,cold,0.5358349952170177
+tiger,imgtext,2,1,warm,0.039375061814412964
+tiger,imgtext,2,12,warm,0.2423243554225609
+tiger,imgtext,2,50,warm,0.5734535931643259
+tiger,imgtext,2,1,cold,0.03145045965270684
+tiger,imgtext,2,12,cold,0.2265241500072961
+tiger,imgtext,2,50,cold,0.5268257210953841
+popular digits,imgtext,0,1,warm,0.03254760052774411
+popular digits,imgtext,0,12,warm,0.283728296224225
+popular digits,imgtext,0,50,warm,0.6316647753117407
+popular digits,imgtext,0,1,cold,0.029353081375553286
+popular digits,imgtext,0,12,cold,0.28755289654166055
+popular digits,imgtext,0,50,cold,0.6624976895763411
+own recent digits,imgtext,0,1,warm,0.03686944633263157
+own recent digits,imgtext,0,12,warm,0.20277341628222328
+own recent digits,imgtext,0,50,warm,0.36275789904797606
+own recent digits,imgtext,0,1,cold,0.0286414708886619
+own recent digits,imgtext,0,12,cold,0.17786395252687387
+own recent digits,imgtext,0,50,cold,0.38501726737681796

@@ -32,7 +32,10 @@ See CLAUDE.md.
       seeds: warm item Recall@12 2.44% / NDCG 2.01% for both code versions (SASRec 2.97% / 2.26%,
       popularity 2.19% / 1.25%); cold item 0. Cold family Recall@12: text 1.37% (SASRec 0.24%),
       image+text 1.24% (14-day popularity 1.22%).
-- [ ] Day 11: show cold-start collapse with text codes.
+- [x] Day 11: collapse diagnosed (cold test Recall@12). Content nearest-neighbour baseline, new
+      items only: item 4.12% (TIGER 0). Cold family at 12/50/100 families, text: TIGER
+      1.47/3.01/4.40%, content 4.94/14.93/22.93%. TIGER's first digit is no better than popular
+      digits. Given the true family, ranking is nearly trivial (1 new item per family).
 - [ ] Day 12: image+text codes.
 - [ ] Day 13: hybrid: generate family, rank items inside by FashionCLIP similarity.
 - [ ] Day 14: results table, README, Gradio demo.
@@ -41,6 +44,7 @@ Fallback: if TIGER isn't working by day 10, compare two-tower with ID vs
 FashionCLIP embeddings on cold items.
 
 ## Open items
-- Day 11: measure first-code accuracy on cold items before building the Day 13 hybrid.
-- Day 11-12: headline cold numbers already exist from Day 9-10; what is left is the diagnosis.
+- Day 13: family-then-similarity is capped by TIGER's family recall, below the content baseline.
+  Also build a slot-quota mix (warm model + content-ranked new items), quota chosen on validation.
+- Day 12: image+text results already exist from Day 9-11.
 - TIGER learning rate not tuned; history is 20 (SASRec uses 50).

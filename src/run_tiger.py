@@ -32,7 +32,7 @@ from tiger import (TokenTrie, build_examples, encode_batch, history_tokens, item
 K, DAYS, MAX_ITEMS = 12, 14, 20
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "notes/tiger"
-DEVICE = "cuda"
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 def launches() -> dict[str, set[str]]:
