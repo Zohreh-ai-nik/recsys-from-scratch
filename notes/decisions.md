@@ -125,3 +125,9 @@ standard cold-start assumption. Limitation: real catalogues may add items at sho
   tried, to avoid choosing on test.
 - An earlier draft (rule: lose at most 5% warm recall) was stopped on user instruction before it
   wrote any test result.
+
+## Day 14: write-up and demo
+- Final table in the README is assembled from saved results; no new test choices.
+- Demo is local only (no public share link): H&M data may not be redistributed. It uses saved
+  seed-0 weights; its slot slider is for illustration, not for choosing a setting. Gradio
+  analytics switched off.

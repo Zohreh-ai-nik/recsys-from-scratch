@@ -2,9 +2,16 @@
 
 Can image + text information stop **new items** from disappearing in a generative recommender?
 
-**Status: work in progress.** A small TIGER is trained and new items do collapse: none is hit at
-item level, with text or with image+text Semantic IDs. Neither hybrid improves overall accuracy:
-reserving slots for new items finds some of them but costs more on older items.
+**Short answer, in this setup: not through the Semantic IDs alone.** A small TIGER never hit a new
+item exactly, with text codes or with image+text codes. Plain FashionCLIP similarity can find new
+items, but every slot given to them cost more accuracy on older items than it gained.
+
+- TIGER put new items in 0.04-0.09% of its slots, although they were 2.2% of its candidates.
+- FashionCLIP similarity over new items only reached 4.12% Recall@12 on new items (random: about
+  0.8%).
+- TIGER's guess at the first digit of a new item's code was no better than guessing popular digits.
+- These results are for a small TIGER with an untuned learning rate. They do not show that
+  generative recommenders in general must fail this way.
 
 ## Setup of the experiment
 
@@ -19,39 +26,42 @@ reserving slots for new items finds some of them but costs more on older items.
 - Assumption: on the prediction date, photos and descriptions of items launching in the test
   period are already known, but none of their sales are.
 
-## Results so far
+## Results
 
 Test set: 4,840 customers (4,732 with a warm purchase, 956 with a cold purchase).
 
-| Model | Warm Recall@12 | Warm NDCG@12 | Cold Recall@12 |
-|---|---|---|---|
-| SASRec (mean of 3 seeds) | **2.97%** (std 0.17) | **2.26%** (std 0.10) | 0 |
-| TIGER, text codes (3 seeds) | 2.44% (std 0.05) | 2.01% (std 0.04) | 0 |
-| TIGER, image+text codes (3 seeds) | 2.44% (std 0.08) | 2.01% (std 0.06) | 0 |
-| FashionCLIP nearest neighbours, new items only | 0.12% | 0.07% | **4.12%** |
-| Popularity, last 3 days (main baseline) | 2.19% | 1.25% | 0 |
-| Popularity, last 14 days | 2.14% | 1.38% | 0 |
-| Popularity, last 28 days | 1.98% | 1.29% | 0 |
-| Popularity, last 7 days | 1.88% | 1.16% | 0 |
-| Item co-purchase similarity | 1.36% | 0.79% | 0 |
-| Popularity, all time | 0.79% | 0.57% | 0 |
+| Model | Warm Recall@12 | Warm NDCG@12 | Cold Recall@12 | Overall Recall@12 |
+|---|---|---|---|---|
+| SASRec (3 seeds) | **2.97%** | **2.26%** | 0 | **2.82%** |
+| TIGER, text codes (3 seeds) | 2.44% | 2.01% | 0 | 2.32% |
+| TIGER, image+text codes (3 seeds) | 2.44% | 2.01% | 0 | 2.32% |
+| TIGER families + similarity, text (1 seed) | 2.55% | 1.28% | 0.94% | 2.51% |
+| TIGER families + similarity, image+text (1 seed) | 2.67% | 1.38% | 0.69% | 2.60% |
+| FashionCLIP nearest neighbours, all items | 2.11% | 1.30% | 0.05% | 1.99% |
+| FashionCLIP nearest neighbours, new items only | 0.12% | 0.07% | **4.12%** | 0.41% |
+| Popularity, last 3 days (main baseline) | 2.19% | 1.25% | 0 | 2.05% |
+| Popularity, last 14 days | 2.14% | 1.38% | 0 | 2.04% |
+| Item co-purchase similarity | 1.36% | 0.79% | 0 | 1.30% |
 
-Apart from TIGER and the content baseline, these models can only recommend items seen in training,
-so their cold score is zero by construction. The "new items only" content baseline gives every slot
-to new items, so it is a bar for cold ranking rather than a usable recommender (random: about 0.8%). TIGER can generate new items, but they take only 0.04-0.09% of its recommendation
-slots although they are 2.2% of its candidates.
+Seed-to-seed standard deviation of warm Recall@12: SASRec 0.17, TIGER 0.05-0.08 (percentage
+points). It does not cover the choice of customer sample.
+
+SASRec, popularity and co-purchase models can only recommend items seen in training, so their cold
+score is zero by construction. "New items only" gives every slot to new items: a bar for cold
+ranking, not a usable recommender.
 
 ### Hybrids
 
-New-item slots are filled by FashionCLIP similarity. On validation, overall Recall@12 was highest
-with no reserved slots (2.65%); 1 slot gave 2.59% overall and 1.24% on new items, 3 slots 2.47% and
-2.53%. TIGER-family-then-similarity on test (seed 0):
+**Slot splitting:** SASRec fills the first slots and FashionCLIP fills the rest with new items. The
+split was chosen on validation by overall Recall@12, which picked no new-item slots:
 
-| Model | Warm Recall@12 | Cold Recall@12 | Overall Recall@12 |
-|---|---|---|---|
-| SASRec alone | 3.03% | 0 | 2.87% |
-| Families from text codes | 2.55% | 0.94% | 2.51% |
-| Families from image+text codes | 2.67% | 0.69% | 2.60% |
+| Slots for new items (validation) | 0 | 1 | 2 | 3 | 4 | 6 | 12 |
+|---|---|---|---|---|---|---|---|
+| Overall Recall@12 | **2.65%** | 2.59% | 2.57% | 2.47% | 2.47% | 2.24% | 0.42% |
+| Cold Recall@12 | 0 | 1.24% | 1.90% | 2.53% | 3.28% | 3.76% | 6.04% |
+
+**Families + similarity:** TIGER generates 12 families, the most similar new item of each is placed
+first, and SASRec fills the rest (test, seed 0; in the table above).
 
 ### Family level (first 3 digits of the Semantic ID)
 
@@ -87,6 +97,10 @@ one. Sanity check: 73% of an item's 10 nearest image neighbours share its produc
 
 - A sample of customers, and light tuning of SASRec (five settings, one seed each).
 - TIGER is smaller than in the paper and its learning rate was not tuned.
+- Which items count as launching in the test window is taken from what sold in it. This does not
+  reveal who bought them, but a live system would need a launch list.
+- The test window was evaluated several times over the project. Settings were chosen on
+  validation, but test diagnostics did shape which experiments came next.
 - Purchases have dates but no times, so the order within a day is arbitrary.
 - 411 test customers have no training history and receive popular items.
 
@@ -115,6 +129,16 @@ python src/eval_day11.py tiger
 python src/eval_day13.py
 pytest
 ```
+
+## Demo
+
+```bash
+uv pip install -r requirements-demo.txt
+python src/demo.py   # then open http://127.0.0.1:7860
+```
+
+Pick a customer and compare what each method recommends. It runs on your machine only; the H&M
+images are not redistributed here.
 
 ## Notes
 

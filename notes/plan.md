@@ -40,7 +40,7 @@ See CLAUDE.md.
 - [x] Day 13: slot-splitting hybrid: validation picks W=12 (no new slots), so test = SASRec
       (3 seeds: warm Recall@12 2.97%, cold 0). Family-then-similarity (seed 0, text / image+text):
       cold 0.94% / 0.69%, warm 2.55% / 2.67% against SASRec's 3.03%.
-- [ ] Day 14: results table, README, Gradio demo.
+- [x] Day 14: final results table and README; local Gradio demo (src/demo.py).
 
 Fallback: if TIGER isn't working by day 10, compare two-tower with ID vs
 FashionCLIP embeddings on cold items.
