@@ -154,11 +154,15 @@ def main():
     p.add_argument("--max-epochs", type=int, default=40)
     p.add_argument("--every", type=int, default=3)
     p.add_argument("--patience", type=int, default=3, help="checks without improvement")
+    p.add_argument("--history", type=int, default=MAX_ITEMS, help="past items the model sees")
     p.add_argument("--epochs", type=int, help="test stage: default = best epoch on validation")
     a = p.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
     tag = f"{a.version}_L{a.layers}_lr{a.lr:g}"
+    if a.history != MAX_ITEMS:
+        tag += f"_h{a.history}"
+    globals()["MAX_ITEMS"] = a.history  # used by fit() and recommend()
     out = OUT / (f"val_{tag}.json" if a.stage == "val" else f"test_{tag}_seed{a.seed}.json")
     if out.exists():
         print(f"{out.name} exists, skipping")

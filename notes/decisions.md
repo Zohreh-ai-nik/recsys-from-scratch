@@ -131,3 +131,15 @@ standard cold-start assumption. Limitation: real catalogues may add items at sho
 - Demo is local only (no public share link): H&M data may not be redistributed. It uses saved
   seed-0 weights; its slot slider is for illustration, not for choosing a setting. Gradio
   analytics switched off.
+
+## TIGER tuning sweep (after Day 14), validation only
+- Text codes, 2 layers: lr 3e-3 and 1e-2 at history 20, then history 50 at the best of the three
+  rates (one seed each, same early stopping as before). Batch stays 512. Not a full grid.
+- Compared with the earlier lr 1e-3 / history 20 run (warm NDCG@12 1.84%, Recall@12 2.39%), using
+  the same validation labels as that run so the numbers are comparable.
+- The test window is not used.
+- Results (validation warm Recall@12 / NDCG@12, text codes, one seed each):
+  lr 1e-3 h20 2.39 / 1.84 (best epoch 10); lr 3e-3 h20 2.48 / 1.88 (10); lr 1e-2 h20 1.15 / 0.76,
+  loss became nan; lr 3e-3 h50 2.71 / 1.98 (epoch 30 = the cap, so possibly not converged).
+  SASRec on the same window: 3.04 / 2.23.
+- Reported test numbers still use lr 1e-3 / history 20. Test was not rerun.

@@ -47,4 +47,4 @@ FashionCLIP embeddings on cold items.
 
 ## Open items
 - Day 12: image+text results already exist from Day 9-11.
-- TIGER learning rate not tuned; history is 20 (SASRec uses 50).
+- TIGER lr 3e-3 + history 50 is better on validation (2.71% vs 2.39% warm recall); test not rerun.

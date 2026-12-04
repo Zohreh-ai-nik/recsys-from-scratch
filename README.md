@@ -10,7 +10,7 @@ items, but every slot given to them cost more accuracy on older items than it ga
 - FashionCLIP similarity over new items only reached 4.12% Recall@12 on new items (random: about
   0.8%).
 - TIGER's guess at the first digit of a new item's code was no better than guessing popular digits.
-- These results are for a small TIGER with an untuned learning rate. They do not show that
+- These results are for a small, lightly tuned TIGER. They do not show that
   generative recommenders in general must fail this way.
 
 ## Setup of the experiment
@@ -96,7 +96,11 @@ one. Sanity check: 73% of an item's 10 nearest image neighbours share its produc
 ## Limitations
 
 - A sample of customers, and light tuning of SASRec (five settings, one seed each).
-- TIGER is smaller than in the paper and its learning rate was not tuned.
+- TIGER is smaller than in the paper. A later validation-only check (text codes, one seed) found
+  that learning rate 0.003 with 50 past items raised warm Recall@12 from 2.39% to 2.71% (SASRec:
+  3.04%), still rising when training stopped. The test results above use the earlier setting
+  (0.001, 20 items), so they likely understate TIGER on older items; the effect on new items was
+  not tested.
 - Which items count as launching in the test window is taken from what sold in it. This does not
   reveal who bought them, but a live system would need a launch list.
 - The test window was evaluated several times over the project. Settings were chosen on
