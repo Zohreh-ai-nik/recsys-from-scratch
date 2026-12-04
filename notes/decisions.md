@@ -60,3 +60,36 @@ standard cold-start assumption. Limitation: real catalogues may add items at sho
   over time, so ordering by id would give cold items systematically untrained larger digits.
 - Possible ablation: 32 codes per level (see papers.md, paper 3).
 - Table: data/processed/semantic_ids.parquet.
+
+## Day 9-10: TIGER
+- Hugging Face T5 with the paper's sizes (d=128, FFN 1024, 6 heads x 64, dropout 0.1, ReLU,
+  2,000 hashed user tokens, history 20). 4 layers = 4.8M parameters here (paper says ~13M;
+  not reconciled). 2 vs 4 layers chosen on validation with text codes.
+- AdamW, peak lr 1e-3, one epoch warm-up then inverse square-root decay, batch 512. The paper
+  uses peak 0.01 and batch 256. Learning rate was not tuned.
+- Every purchase with a predecessor is a training example. SASRec uses histories of 50, TIGER 20
+  (as in the paper).
+- Decoding: beam 50, restricted to codes of real candidate items, so no invalid IDs.
+- Candidates = articles bought in sampled training data + every article first sold (to anyone)
+  in the evaluated window (data/processed/launch_items.csv). This follows the cold-start
+  assumption and does not use which customers bought them.
+- Reported at two levels: item (all 4 digits, top 12 articles) and family (is the right 3-digit
+  code in the top 12 generated families). Family numbers are NOT comparable with item numbers.
+  Family truth differs between text and image+text codes, so compare each with baselines mapped
+  to the same families.
+- Same split, metrics and no-history fallback (14-day popularity) as SASRec. Epochs and size
+  chosen on validation by warm item NDCG@12.
+- TIGER's paper (section 4.3) already adds unseen items sharing the first three codes, with a cap
+  epsilon. Our Day 13 hybrid = that idea + FashionCLIP ranking inside the family. Today's runs are
+  plain constrained decoding (no epsilon).
+- Size: 2 layers (2.6M parameters). Validation warm item NDCG@12 on text codes: 2 layers best
+  1.84% (epoch 10); 4 layers 1.89% at epoch 10, where it was STOPPED early (not converged). The
+  gap is smaller than the seed noise seen with SASRec (~0.10) and 4 layers costs twice the time.
+- Test runs: 3 seeds per code version, epochs fixed from validation (text 10, image+text 14),
+  test not used for any choice. Standard deviations cover training seed only, not the customer
+  sample.
+- Baselines at family level: each ranks 500 articles, mapped to families, first 12 kept
+  (src/eval_day10.py). SASRec here is the saved seed-0 model, not a 3-seed mean. For customers
+  without history, baselines can fill all 12 family slots but TIGER's fallback is only the
+  families of 12 popular items; use the with-history rows (notes/results_tiger.csv) to avoid this.
+- Added the new_colour / new_product split of cold results (same cold definition and metrics).

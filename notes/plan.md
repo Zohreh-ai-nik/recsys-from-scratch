@@ -28,7 +28,10 @@ See CLAUDE.md.
 - [x] Day 8: Semantic IDs (3x256 + extra digit), text and image+text. All clusters used.
       Distinct 3-digit codes: text 55,958, image+text 66,067 (of 105,542). Cold test items
       whose full 3-digit code occurs in sampled train: 52% / 54%.
-- [ ] Day 9-10: train small TIGER (open-source implementation).
+- [x] Day 9-10: small TIGER (own code on Hugging Face T5, 2 layers, 2.6M parameters). Test, 3
+      seeds: warm item Recall@12 2.44% / NDCG 2.01% for both code versions (SASRec 2.97% / 2.26%,
+      popularity 2.19% / 1.25%); cold item 0. Cold family Recall@12: text 1.37% (SASRec 0.24%),
+      image+text 1.24% (14-day popularity 1.22%).
 - [ ] Day 11: show cold-start collapse with text codes.
 - [ ] Day 12: image+text codes.
 - [ ] Day 13: hybrid: generate family, rank items inside by FashionCLIP similarity.
@@ -38,6 +41,6 @@ Fallback: if TIGER isn't working by day 10, compare two-tower with ID vs
 FashionCLIP embeddings on cold items.
 
 ## Open items
-- Report cold results separately for new_colour and new_product (data/processed/cold_types.csv).
 - Day 11: measure first-code accuracy on cold items before building the Day 13 hybrid.
-- Day 9-10: check TIGER size on validation before drawing conclusions.
+- Day 11-12: headline cold numbers already exist from Day 9-10; what is left is the diagnosis.
+- TIGER learning rate not tuned; history is 20 (SASRec uses 50).

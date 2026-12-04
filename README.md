@@ -2,8 +2,9 @@
 
 Can image + text information stop **new items** from disappearing in a generative recommender?
 
-**Status: work in progress.** Baselines, SASRec, item embeddings and Semantic IDs are done. The
-generative model (TIGER) is next, so the question above is not answered yet.
+**Status: work in progress.** A small TIGER is trained and new items do collapse: none is hit at
+item level, with text or with image+text Semantic IDs. The proposed fix (similarity ranking inside
+a family) is not built yet.
 
 ## Setup of the experiment
 
@@ -25,6 +26,8 @@ Test set: 4,840 customers (4,732 with a warm purchase, 956 with a cold purchase)
 | Model | Warm Recall@12 | Warm NDCG@12 | Cold Recall@12 |
 |---|---|---|---|
 | SASRec (mean of 3 seeds) | **2.97%** (std 0.17) | **2.26%** (std 0.10) | 0 |
+| TIGER, text codes (3 seeds) | 2.44% (std 0.05) | 2.01% (std 0.04) | 0 |
+| TIGER, image+text codes (3 seeds) | 2.44% (std 0.08) | 2.01% (std 0.06) | 0 |
 | Popularity, last 3 days (main baseline) | 2.19% | 1.25% | 0 |
 | Popularity, last 14 days | 2.14% | 1.38% | 0 |
 | Popularity, last 28 days | 1.98% | 1.29% | 0 |
@@ -32,8 +35,25 @@ Test set: 4,840 customers (4,732 with a warm purchase, 956 with a cold purchase)
 | Item co-purchase similarity | 1.36% | 0.79% | 0 |
 | Popularity, all time | 0.79% | 0.57% | 0 |
 
-All of these models can only recommend items seen in training, so their cold score is zero by
-construction.
+All models except TIGER can only recommend items seen in training, so their cold score is zero by
+construction. TIGER can generate new items, but they take only 0.04-0.09% of its recommendation
+slots although they are 2.2% of its candidates.
+
+### Family level (first 3 digits of the Semantic ID)
+
+Is the right family among 12 recommended families? Families differ between the two code versions,
+so compare within a column only. These numbers are not comparable with the item table above.
+
+| Model | Warm, text | Cold, text | Warm, image+text | Cold, image+text |
+|---|---|---|---|---|
+| TIGER (3 seeds) | 4.60% | 1.37% | 4.10% | 1.24% |
+| SASRec (seed 0) | 3.89% | 0.24% | 3.76% | 0.85% |
+| Popularity, last 14 days | 3.01% | 0.00% | 3.02% | 1.22% |
+| Popularity, last 3 days | 3.26% | 0.05% | 2.42% | 0.00% |
+| Item co-purchase similarity | 1.91% | 0.10% | 1.83% | 0.42% |
+
+(Recall@12. A baseline scores on cold items here when it recommends an older item of the same
+family.)
 
 ### The cold items
 
@@ -52,6 +72,7 @@ one. Sanity check: 73% of an item's 10 nearest image neighbours share its produc
 ## Limitations
 
 - A sample of customers, and light tuning of SASRec (five settings, one seed each).
+- TIGER is smaller than in the paper and its learning rate was not tuned.
 - Purchases have dates but no times, so the order within a day is arbitrary.
 - 411 test customers have no training history and receive popular items.
 
@@ -71,6 +92,9 @@ python src/embed_items.py
 python src/check_embeddings.py
 python src/eval_history.py
 python src/semantic_ids.py
+python src/run_tiger.py --stage val --version text --layers 2
+bash src/queue_tiger_rest.sh   # image+text validation, then 6 test runs (many hours on a laptop GPU)
+python src/eval_day10.py
 pytest
 ```
 

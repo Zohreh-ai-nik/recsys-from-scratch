@@ -113,6 +113,11 @@ absent from training. No fashion data.
   codes (their text does not describe the item encoder), no similarity re-ranking and no fashion
   data in it.
 
+## TIGER's own cold-start method (Rajput et al., 2023, arXiv:2305.05065, section 4.3)
+The model generates Semantic IDs; unseen items sharing the first three codes are added to the
+candidates, capped at a share epsilon of the list. So "generate the family, then add new items" is
+NOT new. Our addition would be ranking inside the family by FashionCLIP similarity.
+
 ## Overall novelty claim (based only on these three papers; no wider search done)
 Not new: TIGER on H&M (LAMIA); TIGER collapsing on cold items (papers 1 and 3).
 Still open as far as these three go: image+text versus text-only Semantic IDs for cold items on

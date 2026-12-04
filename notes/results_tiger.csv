@@ -1,0 +1,241 @@
+model,version,level,seed,customers,segment,recall,ndcg,n_users
+popularity 3d,-,item,0,all,all,0.020539997462983867,0.011850738972221206,4840
+popularity 3d,-,item,0,all,warm,0.021925076470349157,0.012516453316201624,4732
+popularity 3d,-,item,0,all,cold,0.0,0.0,956
+popularity 3d,-,item,0,all,new_colour,0.0,0.0,515
+popularity 3d,-,item,0,all,new_product,0.0,0.0,584
+popularity 3d,-,item,0,with_history,all,0.020742968694349582,0.012138934144405462,4429
+popularity 3d,-,item,0,with_history,warm,0.022163511448187984,0.01282259893087094,4337
+popularity 3d,-,item,0,with_history,cold,0.0,0.0,890
+popularity 3d,-,item,0,with_history,new_colour,0.0,0.0,486
+popularity 3d,-,item,0,with_history,new_product,0.0,0.0,535
+popularity 3d,text,family,0,all,all,0.03052316214525446,0.017890650804222915,4840
+popularity 3d,text,family,0,all,warm,0.03263691845475283,0.01887564780908529,4732
+popularity 3d,text,family,0,all,cold,0.0005230125523012552,0.0001789048996524248,956
+popularity 3d,text,family,0,all,new_colour,0.0,0.0,515
+popularity 3d,text,family,0,all,new_product,0.0008561643835616438,0.0002928648699789694,584
+popularity 3d,text,family,0,with_history,all,0.03115549616812358,0.018213089697231438,4429
+popularity 3d,text,family,0,with_history,warm,0.0333433600507597,0.019223376291700994,4337
+popularity 3d,text,family,0,with_history,cold,0.0005617977528089888,0.0001921720045704698,890
+popularity 3d,text,family,0,with_history,new_colour,0.0,0.0,486
+popularity 3d,text,family,0,with_history,new_product,0.0009345794392523365,0.0003196880076032114,535
+popularity 3d,imgtext,family,0,all,all,0.022584873295299183,0.013006497633323118,4840
+popularity 3d,imgtext,family,0,all,warm,0.02418619529423214,0.013746589216676876,4732
+popularity 3d,imgtext,family,0,all,cold,0.0,0.0,956
+popularity 3d,imgtext,family,0,all,new_colour,0.0,0.0,515
+popularity 3d,imgtext,family,0,all,new_product,0.0,0.0,584
+popularity 3d,imgtext,family,0,with_history,all,0.022714188464442033,0.013292521270088575,4429
+popularity 3d,imgtext,family,0,with_history,warm,0.02436156254524761,0.014053027462336503,4337
+popularity 3d,imgtext,family,0,with_history,cold,0.0,0.0,890
+popularity 3d,imgtext,family,0,with_history,new_colour,0.0,0.0,486
+popularity 3d,imgtext,family,0,with_history,new_product,0.0,0.0,535
+popularity 14d,-,item,0,all,all,0.020351650451928615,0.013266815067138117,4840
+popularity 14d,-,item,0,all,warm,0.02141612331632245,0.013830439514878088,4732
+popularity 14d,-,item,0,all,cold,0.0,0.0,956
+popularity 14d,-,item,0,all,new_colour,0.0,0.0,515
+popularity 14d,-,item,0,all,new_product,0.0,0.0,584
+popularity 14d,-,item,0,with_history,all,0.020921817962856134,0.013780417318042798,4429
+popularity 14d,-,item,0,with_history,warm,0.02202025342471597,0.014357326068956927,4337
+popularity 14d,-,item,0,with_history,cold,0.0,0.0,890
+popularity 14d,-,item,0,with_history,new_colour,0.0,0.0,486
+popularity 14d,-,item,0,with_history,new_product,0.0,0.0,535
+popularity 14d,text,family,0,all,all,0.028244881507664372,0.0173000057881503,4840
+popularity 14d,text,family,0,all,warm,0.0300894502329973,0.0181229151993587,4732
+popularity 14d,text,family,0,all,cold,0.0,0.0,956
+popularity 14d,text,family,0,all,new_colour,0.0,0.0,515
+popularity 14d,text,family,0,all,new_product,0.0,0.0,584
+popularity 14d,text,family,0,with_history,all,0.028608923138584253,0.01768735469710196,4429
+popularity 14d,text,family,0,with_history,warm,0.03052501097215524,0.018529605870920562,4337
+popularity 14d,text,family,0,with_history,cold,0.0,0.0,890
+popularity 14d,text,family,0,with_history,new_colour,0.0,0.0,486
+popularity 14d,text,family,0,with_history,new_product,0.0,0.0,535
+popularity 14d,imgtext,family,0,all,all,0.029431520469280898,0.017366392856557764,4840
+popularity 14d,imgtext,family,0,all,warm,0.030196546424725274,0.017690720495251798,4732
+popularity 14d,imgtext,family,0,all,cold,0.012238493723849372,0.004600220090415895,956
+popularity 14d,imgtext,family,0,all,new_colour,0.02524271844660194,0.00899163773282386,515
+popularity 14d,imgtext,family,0,all,new_product,0.0021404109589041095,0.0008480537099636948,584
+popularity 14d,imgtext,family,0,with_history,all,0.030230895456041598,0.018009342571468936,4429
+popularity 14d,imgtext,family,0,with_history,warm,0.030972229381533982,0.01831187612514141,4337
+popularity 14d,imgtext,family,0,with_history,cold,0.013146067415730336,0.004941360007233254,890
+popularity 14d,imgtext,family,0,with_history,new_colour,0.026748971193415638,0.0095281757868401,486
+popularity 14d,imgtext,family,0,with_history,new_product,0.002336448598130841,0.0009257259189136407,535
+item-similarity,-,item,0,all,all,0.012998143152828373,0.007550162208039453,4840
+item-similarity,-,item,0,all,warm,0.013640589444285183,0.007856922452353336,4732
+item-similarity,-,item,0,all,cold,0.0,0.0,956
+item-similarity,-,item,0,all,new_colour,0.0,0.0,515
+item-similarity,-,item,0,all,new_product,0.0,0.0,584
+item-similarity,-,item,0,with_history,all,0.012885923781857002,0.0075332735298202815,4429
+item-similarity,-,item,0,with_history,warm,0.013536548955617437,0.00783976030002284,4337
+item-similarity,-,item,0,with_history,cold,0.0,0.0,890
+item-similarity,-,item,0,with_history,new_colour,0.0,0.0,486
+item-similarity,-,item,0,with_history,new_product,0.0,0.0,535
+item-similarity,text,family,0,all,all,0.01812794552011251,0.010274946137009647,4840
+item-similarity,text,family,0,all,warm,0.019071345414857672,0.010673627156024915,4732
+item-similarity,text,family,0,all,cold,0.0010460251046025104,0.0005230125523012552,956
+item-similarity,text,family,0,all,new_colour,0.001941747572815534,0.000970873786407767,515
+item-similarity,text,family,0,all,new_product,0.0,0.0,584
+item-similarity,text,family,0,with_history,all,0.017553161074969213,0.010010387275218743,4429
+item-similarity,text,family,0,with_history,warm,0.018503412632418857,0.010401860650478907,4337
+item-similarity,text,family,0,with_history,cold,0.0011235955056179776,0.0005617977528089888,890
+item-similarity,text,family,0,with_history,new_colour,0.00205761316872428,0.00102880658436214,486
+item-similarity,text,family,0,with_history,new_product,0.0,0.0,535
+item-similarity,imgtext,family,0,all,all,0.01760173627980945,0.009954132322190562,4840
+item-similarity,imgtext,family,0,all,warm,0.018321529747055577,0.010232251022610125,4732
+item-similarity,imgtext,family,0,all,cold,0.0041841004184100415,0.001879419985833817,956
+item-similarity,imgtext,family,0,all,new_colour,0.003883495145631068,0.0021959801040222476,515
+item-similarity,imgtext,family,0,all,new_product,0.003424657534246575,0.001140061220694643,584
+item-similarity,imgtext,family,0,with_history,all,0.017303337208798016,0.009909243003544515,4429
+item-similarity,imgtext,family,0,with_history,warm,0.01801567440834215,0.010174113260363823,4337
+item-similarity,imgtext,family,0,with_history,cold,0.0044943820224719105,0.0020187927038844145,890
+item-similarity,imgtext,family,0,with_history,new_colour,0.00411522633744856,0.002327015953850736,486
+item-similarity,imgtext,family,0,with_history,new_product,0.003738317757009346,0.001244478042776956,535
+sasrec (saved seed 0),-,item,0,all,all,0.028661978752369716,0.021579510096114033,4840
+sasrec (saved seed 0),-,item,0,all,warm,0.030295845876591485,0.022540219071033145,4732
+sasrec (saved seed 0),-,item,0,all,cold,0.0,0.0,956
+sasrec (saved seed 0),-,item,0,all,new_colour,0.0,0.0,515
+sasrec (saved seed 0),-,item,0,all,new_product,0.0,0.0,584
+sasrec (saved seed 0),-,item,0,with_history,all,0.03000332371452354,0.022864509424668097,4429
+sasrec (saved seed 0),-,item,0,with_history,warm,0.031708712533591484,0.023860364311918823,4337
+sasrec (saved seed 0),-,item,0,with_history,cold,0.0,0.0,890
+sasrec (saved seed 0),-,item,0,with_history,new_colour,0.0,0.0,486
+sasrec (saved seed 0),-,item,0,with_history,new_product,0.0,0.0,535
+sasrec (saved seed 0),text,family,0,all,all,0.036997057537100524,0.027571286480377558,4840
+sasrec (saved seed 0),text,family,0,all,warm,0.03888483015238895,0.028688568927434103,4732
+sasrec (saved seed 0),text,family,0,all,cold,0.0023535564853556486,0.0014845099473311592,956
+sasrec (saved seed 0),text,family,0,all,new_colour,0.001941747572815534,0.0006472491909385113,515
+sasrec (saved seed 0),text,family,0,all,new_product,0.003424657534246575,0.002207302784790904,584
+sasrec (saved seed 0),text,family,0,with_history,all,0.038173278971158416,0.028911784263681305,4429
+sasrec (saved seed 0),text,family,0,with_history,warm,0.040121445783905606,0.030057545331665964,4337
+sasrec (saved seed 0),text,family,0,with_history,cold,0.0025280898876404493,0.0015945972018523464,890
+sasrec (saved seed 0),text,family,0,with_history,new_colour,0.00205761316872428,0.0006858710562414266,486
+sasrec (saved seed 0),text,family,0,with_history,new_product,0.003738317757009346,0.002409466965080164,535
+sasrec (saved seed 0),imgtext,family,0,all,all,0.03622820118520615,0.02665976217859213,4840
+sasrec (saved seed 0),imgtext,family,0,all,warm,0.0376346312928283,0.027406524950951864,4732
+sasrec (saved seed 0),imgtext,family,0,all,cold,0.008463294028147585,0.004484148820950232,956
+sasrec (saved seed 0),imgtext,family,0,all,new_colour,0.011650485436893204,0.005256771233991746,515
+sasrec (saved seed 0),imgtext,family,0,all,new_product,0.00449486301369863,0.003039119273357721,584
+sasrec (saved seed 0),imgtext,family,0,with_history,all,0.03765829095504322,0.028165113065631575,4429
+sasrec (saved seed 0),imgtext,family,0,with_history,warm,0.039087751077605815,0.028912564777290987,4337
+sasrec (saved seed 0),imgtext,family,0,with_history,cold,0.009090909090909092,0.004816681205425193,890
+sasrec (saved seed 0),imgtext,family,0,with_history,new_colour,0.012345679012345678,0.005570446883756686,486
+sasrec (saved seed 0),imgtext,family,0,with_history,new_product,0.004906542056074766,0.003317468515216652,535
+tiger,text,item,0,all,all,0.022834886308541733,0.019099546789291856,4840
+tiger,text,item,0,all,warm,0.024104113983906137,0.01989526179278212,4732
+tiger,text,item,0,all,cold,0.0,0.0,956
+tiger,text,item,0,all,new_colour,0.0,0.0,515
+tiger,text,item,0,all,new_product,0.0,0.0,584
+tiger,text,item,0,with_history,all,0.023635491827387067,0.020154411794273127,4429
+tiger,text,item,0,with_history,warm,0.02495305763015891,0.02097451283839245,4337
+tiger,text,item,0,with_history,cold,0.0,0.0,890
+tiger,text,item,0,with_history,new_colour,0.0,0.0,486
+tiger,text,item,0,with_history,new_product,0.0,0.0,535
+tiger,text,family,0,all,all,0.045368760279289634,0.03229993742683108,4840
+tiger,text,family,0,all,warm,0.04679596514708354,0.0331266617196704,4732
+tiger,text,family,0,all,cold,0.014470013947001396,0.006407039081359916,956
+tiger,text,family,0,all,new_colour,0.018446601941747572,0.007097625835491198,515
+tiger,text,family,0,all,new_product,0.008561643835616438,0.004487254015357515,584
+tiger,text,family,0,with_history,all,0.04753509557008362,0.03415962839077834,4429
+tiger,text,family,0,with_history,warm,0.048970865945155144,0.034981936881340825,4337
+tiger,text,family,0,with_history,cold,0.01554307116104869,0.006882167822224809,890
+tiger,text,family,0,with_history,new_colour,0.01954732510288066,0.007521146718678944,486
+tiger,text,family,0,with_history,new_product,0.009345794392523364,0.004898236158820166,535
+tiger,text,item,1,all,all,0.02297016024030327,0.019078874430707486,4840
+tiger,text,item,1,all,warm,0.024149377051271535,0.019854525673579336,4732
+tiger,text,item,1,all,cold,0.0,0.0,956
+tiger,text,item,1,all,new_colour,0.0,0.0,515
+tiger,text,item,1,all,new_product,0.0,0.0,584
+tiger,text,item,1,with_history,all,0.02378331883793704,0.020131821093088125,4429
+tiger,text,item,1,with_history,warm,0.025002443112006514,0.020930066604574703,4337
+tiger,text,item,1,with_history,cold,0.0,0.0,890
+tiger,text,item,1,with_history,new_colour,0.0,0.0,486
+tiger,text,item,1,with_history,new_product,0.0,0.0,535
+tiger,text,family,1,all,all,0.044504789720342997,0.032422382237883365,4840
+tiger,text,family,1,all,warm,0.04558817119930899,0.03312642299601247,4732
+tiger,text,family,1,all,cold,0.015690376569037656,0.00694709469204119,956
+tiger,text,family,1,all,new_colour,0.020388349514563107,0.007774042831073723,515
+tiger,text,family,1,all,new_product,0.009417808219178082,0.00492234805636416,584
+tiger,text,family,1,with_history,all,0.04659095072806472,0.034293435770659374,4429
+tiger,text,family,1,with_history,warm,0.047653070012282375,0.03498167641550055,4337
+tiger,text,family,1,with_history,cold,0.016853932584269662,0.00746227250066447,890
+tiger,text,family,1,with_history,new_colour,0.021604938271604937,0.008237926045273595,486
+tiger,text,family,1,with_history,new_product,0.010280373831775701,0.005373179934423681,535
+tiger,text,item,2,all,all,0.023847168333220453,0.01975664246093763,4840
+tiger,text,item,2,all,warm,0.024923236891065445,0.020502032348344527,4732
+tiger,text,item,2,all,cold,0.0,0.0,956
+tiger,text,item,2,all,new_colour,0.0,0.0,515
+tiger,text,item,2,all,new_product,0.0,0.0,584
+tiger,text,item,2,with_history,all,0.024741711064109807,0.02087248428259228,4429
+tiger,text,item,2,with_history,warm,0.025846783615097305,0.021636546103073407,4337
+tiger,text,item,2,with_history,cold,0.0,0.0,890
+tiger,text,item,2,with_history,new_colour,0.0,0.0,486
+tiger,text,item,2,with_history,new_product,0.0,0.0,535
+tiger,text,family,2,all,all,0.044396548617403914,0.032410894557868386,4840
+tiger,text,family,2,all,warm,0.04566547602090798,0.03317279001261489,4732
+tiger,text,family,2,all,cold,0.010983263598326359,0.005483303580993003,956
+tiger,text,family,2,all,new_colour,0.011650485436893204,0.005313837000432724,515
+tiger,text,family,2,all,new_product,0.007705479452054794,0.004290089329120646,584
+tiger,text,family,2,with_history,all,0.04647266512449164,0.034280882062988904,4429
+tiger,text,family,2,with_history,warm,0.047737415508202694,0.03503226639072827,4337
+tiger,text,family,2,with_history,cold,0.011797752808988765,0.005889930588122821,890
+tiger,text,family,2,with_history,new_colour,0.012345679012345678,0.005630917809100521,486
+tiger,text,family,2,with_history,new_product,0.008411214953271028,0.004683013398516743,535
+tiger,imgtext,item,0,all,all,0.022924509724611433,0.019292989224749733,4840
+tiger,imgtext,item,0,all,warm,0.024207310512100177,0.020087268057748294,4732
+tiger,imgtext,item,0,all,cold,0.0,0.0,956
+tiger,imgtext,item,0,all,new_colour,0.0,0.0,515
+tiger,imgtext,item,0,all,new_product,0.0,0.0,584
+tiger,imgtext,item,0,with_history,all,0.023733432069829457,0.02036580519856667,4429
+tiger,imgtext,item,0,with_history,warm,0.025065652965970343,0.02118400641593913,4337
+tiger,imgtext,item,0,with_history,cold,0.0,0.0,890
+tiger,imgtext,item,0,with_history,new_colour,0.0,0.0,486
+tiger,imgtext,item,0,with_history,new_product,0.0,0.0,535
+tiger,imgtext,family,0,all,all,0.040647320554615604,0.0300979094340603,4840
+tiger,imgtext,family,0,all,warm,0.041644636070881265,0.030655015554739238,4732
+tiger,imgtext,family,0,all,cold,0.012777355141371877,0.0066512922129058115,956
+tiger,imgtext,family,0,all,new_colour,0.019417475728155338,0.008544594227953858,515
+tiger,imgtext,family,0,all,new_product,0.007277397260273972,0.0045813726979899,584
+tiger,imgtext,family,0,with_history,all,0.042487493426919896,0.03192231169206327,4429
+tiger,imgtext,family,0,with_history,warm,0.04346297418338092,0.03245691744898152,4337
+tiger,imgtext,family,0,with_history,cold,0.01372488934286687,0.007144534107346018,890
+tiger,imgtext,family,0,with_history,new_colour,0.0205761316872428,0.009054456846494315,486
+tiger,imgtext,family,0,with_history,new_product,0.00794392523364486,0.005000975057245049,535
+tiger,imgtext,item,1,all,all,0.024101542834374243,0.019969092193179768,4840
+tiger,imgtext,item,1,all,warm,0.02536102788517512,0.020789903052319047,4732
+tiger,imgtext,item,1,all,cold,0.0,0.0,956
+tiger,imgtext,item,1,all,new_colour,0.0,0.0,515
+tiger,imgtext,item,1,all,new_product,0.0,0.0,584
+tiger,imgtext,item,1,with_history,all,0.0250196908757116,0.02110464881274625,4429
+tiger,imgtext,item,1,with_history,warm,0.026324447203782336,0.021950635144163434,4337
+tiger,imgtext,item,1,with_history,cold,0.0,0.0,890
+tiger,imgtext,item,1,with_history,new_colour,0.0,0.0,486
+tiger,imgtext,item,1,with_history,new_product,0.0,0.0,535
+tiger,imgtext,family,1,all,all,0.04050815895458867,0.030057827610949935,4840
+tiger,imgtext,family,1,all,warm,0.04146217817234137,0.030530744581483985,4732
+tiger,imgtext,family,1,all,cold,0.01198491188030937,0.006390040384411535,956
+tiger,imgtext,family,1,all,new_colour,0.018932038834951457,0.008788003447468922,515
+tiger,imgtext,family,1,all,new_product,0.007063356164383561,0.004104984343289664,584
+tiger,imgtext,family,1,with_history,all,0.04233541798232058,0.03187851037712667,4429
+tiger,imgtext,family,1,with_history,warm,0.0432638986067402,0.032321328275487435,4337
+tiger,imgtext,family,1,with_history,cold,0.012873680626489614,0.0068639085477499185,890
+tiger,imgtext,family,1,with_history,new_colour,0.020061728395061727,0.00931239048445781,486
+tiger,imgtext,family,1,with_history,new_product,0.007710280373831775,0.004480954871927409,535
+tiger,imgtext,item,2,all,all,0.022616411028082983,0.018828597668569143,4840
+tiger,imgtext,item,2,all,warm,0.023772498220126385,0.019570626444188725,4732
+tiger,imgtext,item,2,all,cold,0.0,0.0,956
+tiger,imgtext,item,2,all,new_colour,0.0,0.0,515
+tiger,imgtext,item,2,all,new_product,0.0,0.0,584
+tiger,imgtext,item,2,with_history,all,0.02339674259337931,0.0198583192803201,4429
+tiger,imgtext,item,2,with_history,warm,0.02459123937002384,0.02062031074719025,4337
+tiger,imgtext,item,2,with_history,cold,0.0,0.0,890
+tiger,imgtext,item,2,with_history,new_colour,0.0,0.0,486
+tiger,imgtext,item,2,with_history,new_product,0.0,0.0,535
+tiger,imgtext,family,2,all,all,0.03902161089521003,0.028804184664771002,4840
+tiger,imgtext,family,2,all,warm,0.040041572534050135,0.02937193199179382,4732
+tiger,imgtext,family,2,all,cold,0.012568150120451376,0.00616152932747776,956
+tiger,imgtext,family,2,all,new_colour,0.015533980582524271,0.00679995843258369,515
+tiger,imgtext,family,2,all,new_product,0.00898972602739726,0.004880814482146416,584
+tiger,imgtext,family,2,with_history,all,0.0407109220221958,0.03050853253573899,4429
+tiger,imgtext,family,2,with_history,warm,0.04171390877957993,0.031056974765131466,4337
+tiger,imgtext,family,2,with_history,cold,0.013500170241743275,0.006618451727043526,890
+tiger,imgtext,family,2,with_history,new_colour,0.01646090534979424,0.007205717269095886,486
+tiger,imgtext,family,2,with_history,new_product,0.009813084112149532,0.005327842350604686,535
